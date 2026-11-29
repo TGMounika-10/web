@@ -1,0 +1,308 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>Mounika Portfolio</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f8fafc;
+    color: #1e293b;
+}
+
+/* Navbar */
+header {
+    background: #172554;
+    color: white;
+    padding: 20px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+header h2 {
+    color: #38bdf8;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 20px;
+}
+
+/* Home */
+.home {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 80px 10%;
+    background: #e0f2fe;
+}
+
+.home-content {
+    width: 55%;
+}
+
+.home-content h1 {
+    font-size: 42px;
+    margin-bottom: 15px;
+    color: #172554;
+}
+
+.home-content h3 {
+    color: #0284c7;
+    margin-bottom: 15px;
+}
+
+.home-content p {
+    line-height: 1.7;
+    color: #475569;
+    margin-bottom: 25px;
+}
+
+button {
+    background: #0284c7;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.home-image {
+    width: 35%;
+    height: 250px;
+    background: #bae6fd;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 90px;
+}
+
+/* Common Sections */
+section {
+    padding: 50px 10%;
+    text-align: center;
+}
+
+section h2 {
+    font-size: 30px;
+    color: #172554;
+    margin-bottom: 25px;
+}
+
+/* About */
+.about p {
+    line-height: 1.8;
+    color: #475569;
+}
+
+/* Skills */
+.skills-container {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.skill {
+    background: white;
+    padding: 18px 30px;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px #ddd;
+    color: #0284c7;
+    font-weight: bold;
+}
+
+/* Projects */
+.project-container {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+}
+
+.project {
+    background: white;
+    padding: 25px;
+    width: 45%;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px #ddd;
+}
+
+.project h3 {
+    color: #0284c7;
+    margin-bottom: 12px;
+}
+
+.project p {
+    line-height: 1.6;
+}
+
+/* Contact */
+.contact {
+    background: #e0f2fe;
+}
+
+.contact p {
+    margin: 12px;
+}
+
+/* Footer */
+footer {
+    background: #172554;
+    color: white;
+    text-align: center;
+    padding: 18px;
+}
+
+/* Responsive */
+@media(max-width: 700px) {
+    header {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav a {
+        margin: 5px;
+    }
+
+    .home {
+        flex-direction: column;
+        text-align: center;
+        gap: 30px;
+    }
+
+    .home-content, .home-image {
+        width: 100%;
+    }
+
+    .project-container {
+        flex-direction: column;
+    }
+
+    .project {
+        width: 100%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Navbar -->
+<header>
+    <h2>MOUNIKA.</h2>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<!-- Home Section -->
+<div class="home" id="home">
+
+    <div class="home-content">
+        <h3>Hello, Welcome!</h3>
+
+        <h1>I'm Mounika T G</h1>
+
+        <h3>Software Developer</h3>
+
+        <p>
+            I am an MCA student passionate about software
+            development, web technologies and UI design.
+            I love building creative and user-friendly applications.
+        </p>
+
+        <button onclick="location.href='#contact'">
+            Contact Me
+        </button>
+    </div>
+
+    <div class="home-image">
+        👩🏻‍💻
+    </div>
+
+</div>
+
+<!-- About -->
+<section class="about" id="about">
+    <h2>About Me</h2>
+
+    <p>
+        I am pursuing MCA at PSNA College of Engineering
+        and Technology. I am interested in Java development,
+        frontend development and UI/UX design.
+        My goal is to become a skilled software developer.
+    </p>
+</section>
+
+<!-- Skills -->
+<section id="skills">
+    <h2>My Skills</h2>
+
+    <div class="skills-container">
+        <div class="skill">HTML</div>
+        <div class="skill">CSS</div>
+        <div class="skill">Java</div>
+        <div class="skill">Python</div>
+        <div class="skill">JavaScript</div>
+        <div class="skill">React</div>
+        <div class="skill">MySQL</div>
+        <div class="skill">Figma</div>
+    </div>
+</section>
+
+<!-- Projects -->
+<section id="projects">
+    <h2>My Projects</h2>
+
+    <div class="project-container">
+
+        <div class="project">
+            <h3>Online Shopping Website</h3>
+            <p>
+                A shopping website that allows users
+                to browse products and place orders online.
+            </p>
+        </div>
+
+        <div class="project">
+            <h3>Weather Application</h3>
+            <p>
+                A weather application that displays
+                temperature and weather conditions.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+<!-- Contact -->
+<section class="contact" id="contact">
+    <h2>Contact Me</h2>
+
+    <p>Email: mounika@gmail.com</p>
+    <p>Phone: 9876543210</p>
+    <p>Location: Madurai, Tamil Nadu</p>
+</section>
+
+<!-- Footer -->
+<footer>
+    <p>© 2026 Mounika T G | All Rights Reserved</p>
+</footer>
+
+</body>
+</html>

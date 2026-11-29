@@ -1,0 +1,135 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>Admin Dashboard</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial;
+    background: #f2f2f2;
+}
+
+.sidebar {
+    width: 200px;
+    height: 100vh;
+    background: #222;
+    color: white;
+    float: left;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+.sidebar a {
+    display: block;
+    color: white;
+    text-decoration: none;
+    padding: 15px 0;
+}
+
+.main {
+    margin-left: 200px;
+    padding: 20px;
+}
+
+h1 {
+    color: #333;
+}
+
+.card {
+    background: white;
+    padding: 20px;
+    margin: 15px;
+    width: 180px;
+    display: inline-block;
+    text-align: center;
+    border-radius: 8px;
+}
+
+table {
+    width: 100%;
+    background: white;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+th, td {
+    padding: 15px;
+    border: 1px solid #ccc;
+    text-align: center;
+}
+
+th {
+    background: #333;
+    color: white;
+}
+</style>
+</head>
+
+<body>
+
+<div class="sidebar">
+    <h2>Admin</h2>
+    <a href="#">Dashboard</a>
+    <a href="#">Products</a>
+    <a href="#">Orders</a>
+    <a href="#">Customers</a>
+    <a href="#">Settings</a>
+</div>
+
+<div class="main">
+
+    <h1>E-Commerce Dashboard</h1>
+
+    <div class="card">
+        <h3>Total Sales</h3>
+        <h2>₹50,000</h2>
+    </div>
+
+    <div class="card">
+        <h3>Total Orders</h3>
+        <h2>120</h2>
+    </div>
+
+    <div class="card">
+        <h3>Customers</h3>
+        <h2>80</h2>
+    </div>
+
+    <h2>Recent Orders</h2>
+
+    <table>
+        <tr>
+            <th>Order ID</th>
+            <th>Customer</th>
+            <th>Product</th>
+            <th>Price</th>
+        </tr>
+
+        <tr>
+            <td>101</td>
+            <td>Arun</td>
+            <td>Mobile</td>
+            <td>₹15000</td>
+        </tr>
+
+        <tr>
+            <td>102</td>
+            <td>Priya</td>
+            <td>Laptop</td>
+            <td>₹45000</td>
+        </tr>
+
+        <tr>
+            <td>103</td>
+            <td>Rahul</td>
+            <td>Headphone</td>
+            <td>₹2000</td>
+        </tr>
+    </table>
+
+</div>
+
+</body>
+</html>

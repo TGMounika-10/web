@@ -1,0 +1,181 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>User Registration</title>
+
+    <script>
+        function validateForm() {
+            let name = document.getElementById("name").value;
+            let email = document.getElementById("email").value;
+            let password = document.getElementById("password").value;
+            let confirm = document.getElementById("confirm").value;
+            let phone = document.getElementById("phone").value;
+            let age = document.getElementById("age").value;
+            let gender = document.getElementById("gender").value;
+            let city = document.getElementById("city").value;
+            let address = document.getElementById("address").value;
+            let course = document.getElementById("course").value;
+
+            if (name == "" || email == "" || password == "" ||
+                confirm == "" || phone == "" || age == "" ||
+                gender == "" || city == "" || address == "" ||
+                course == "") {
+                alert("All fields are required!");
+                return false;
+            }
+
+            if (!/^[A-Za-z ]+$/.test(name)) {
+                alert("Enter a valid name");
+                return false;
+            }
+
+            if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+                alert("Enter a valid email");
+                return false;
+            }
+
+            if (password.length < 6) {
+                alert("Password must contain at least 6 characters");
+                return false;
+            }
+
+            if (password != confirm) {
+                alert("Passwords do not match");
+                return false;
+            }
+
+            if (!/^[0-9]{10}$/.test(phone)) {
+                alert("Enter a valid 10 digit phone number");
+                return false;
+            }
+
+            if (age < 18 || age > 60) {
+                alert("Age must be between 18 and 60");
+                return false;
+            }
+
+            alert("Registration Successful!");
+            return true;
+        }
+    </script>
+
+    
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background-color: #eaf2f8;
+        margin: 0;
+        padding: 30px;
+    }
+
+    h2 {
+        text-align: center;
+        color: #1a5276;
+    }
+
+    form {
+        background-color: white;
+        width: 400px;
+        margin: auto;
+        padding: 25px;
+        border-radius: 10px;
+        box-shadow: 0 0 10px gray;
+    }
+
+    input, select, textarea {
+        width: 100%;
+        padding: 10px;
+        margin-top: 8px;
+        margin-bottom: 15px;
+        border: 1px solid #aaa;
+        border-radius: 5px;
+        box-sizing: border-box;
+    }
+
+    input[type="submit"] {
+        background-color: #2874a6;
+        color: white;
+        border: none;
+        cursor: pointer;
+        font-size: 16px;
+    }
+
+    input[type="reset"] {
+        background-color: #777;
+        color: white;
+        border: none;
+        cursor: pointer;
+        font-size: 16px;
+    }
+
+    input[type="submit"]:hover {
+        background-color: #154360;
+    }
+
+    input[type="reset"]:hover {
+        background-color: #444;
+    }
+
+    textarea {
+        height: 70px;
+        resize: none;
+    }
+</style>
+
+</head>
+
+<body>
+
+<h2>User Registration Form</h2>
+
+<form onsubmit="return validateForm()">
+
+    Name:
+    <input type="text" id="name"><br><br>
+
+    Email:
+    <input type="text" id="email"><br><br>
+
+    Password:
+    <input type="password" id="password"><br><br>
+
+    Confirm Password:
+    <input type="password" id="confirm"><br><br>
+
+    Phone:
+    <input type="text" id="phone"><br><br>
+
+    Age:
+    <input type="number" id="age"><br><br>
+
+    Gender:
+    <select id="gender">
+        <option value="">Select Gender</option>
+        <option>Male</option>
+        <option>Female</option>
+        <option>Other</option>
+    </select><br><br>
+
+    City:
+    <input type="text" id="city"><br><br>
+
+    Address:
+    <textarea id="address"></textarea><br><br>
+
+    Course:
+    <select id="course">
+        <option value="">Select Course</option>
+        <option>MCA</option>
+        <option>MBA</option>
+        <option>M.Sc</option>
+        <option>BCA</option>
+    </select><br><br>
+
+    <input type="submit" value="Register">
+    <input type="reset" value="Clear">
+
+</form>
+
+</body>
+</html>
