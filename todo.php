@@ -1,133 +1,100 @@
-
 <?php
-$file = "tasks.json";
+$conn = mysqli_connect("localhost", "root", "", "todo_db");
 
-$tasks = file_exists($file)
-    ? json_decode(file_get_contents($file), true)
-    : [];
-
-if (!is_array($tasks)) {
-    $tasks = [];
+if (!$conn) {
+    die("Connection failed: " . mysqli_connect_error());
 }
 
-function saveTasks($tasks, $file) {
-    file_put_contents($file, json_encode($tasks, JSON_PRETTY_PRINT));
-}
-
-// Add Task
+// INSERT TASK
 if (isset($_POST['add'])) {
-    $task = trim($_POST['task']);
+    $task = $_POST['task'];
 
-    if ($task != "") {
-        $tasks[] = [
-            "name" => $task,
-            "done" => false
-        ];
-        saveTasks($tasks, $file);
-    }
+    $sql = "INSERT INTO tasks(task) VALUES('$task')";
+    mysqli_query($conn, $sql);
 
     header("Location: todo.php");
     exit();
 }
 
-// Edit Task
+// UPDATE TASK
 if (isset($_POST['update'])) {
-    $id = (int)$_POST['id'];
+    $id = $_POST['id'];
+    $task = $_POST['task'];
 
-    if (isset($tasks[$id])) {
-        $tasks[$id]['name'] = trim($_POST['task']);
-        saveTasks($tasks, $file);
-    }
-
-    header("Location: todo.php");
-    exit();
-}
-
-// Mark as Done / Undo
-if (isset($_GET['done'])) {
-    $id = (int)$_GET['done'];
-
-    if (isset($tasks[$id])) {
-        $tasks[$id]['done'] = !$tasks[$id]['done'];
-        saveTasks($tasks, $file);
-    }
+    $sql = "UPDATE tasks SET task='$task' WHERE id=$id";
+    mysqli_query($conn, $sql);
 
     header("Location: todo.php");
     exit();
 }
 
-// Delete Task
-if (isset($_GET['delete'])) {
-    $id = (int)$_GET['delete'];
+// DELETE TASK
+if (isset($_POST['delete'])) {
+    $id = $_POST['id'];
 
-    if (isset($tasks[$id])) {
-        unset($tasks[$id]);
-        $tasks = array_values($tasks);
-        saveTasks($tasks, $file);
-    }
+    $sql = "DELETE FROM tasks WHERE id=$id";
+    mysqli_query($conn, $sql);
 
     header("Location: todo.php");
     exit();
 }
 
-// Get task for editing
-$editId = isset($_GET['edit']) ? (int)$_GET['edit'] : -1;
-$editTask = ($editId >= 0 && isset($tasks[$editId]))
-    ? $tasks[$editId]['name']
-    : "";
+// FETCH TASK FOR EDIT
+$editTask = "";
+$editId = "";
+
+if (isset($_GET['edit'])) {
+    $editId = $_GET['edit'];
+
+    $sql = "SELECT * FROM tasks WHERE id=$editId";
+    $result = mysqli_query($conn, $sql);
+
+    if ($row = mysqli_fetch_assoc($result)) {
+        $editTask = $row['task'];
+    }
+}
 ?>
 
 <!DOCTYPE html>
 <html>
 <head>
-    <title>PHP To-Do List</title>
+    <title>To-Do List</title>
+
     <style>
         body {
             font-family: Arial;
             background: #f2f2f2;
-            text-align: center;
         }
 
         .container {
-            background: white;
-            width: 600px;
+            width: 450px;
             margin: 50px auto;
-            padding: 25px;
+            background: white;
+            padding: 20px;
             border-radius: 10px;
         }
 
-        input {
+        input[type=text] {
+            width: 70%;
             padding: 10px;
-            width: 60%;
         }
 
         button {
-            padding: 10px 15px;
+            padding: 8px;
             cursor: pointer;
-            background: green;
+        }
+
+        .edit {
+            background: orange;
+        }
+
+        .delete {
+            background: red;
             color: white;
-            border: none;
         }
 
-        table {
-            width: 100%;
-            margin-top: 25px;
-            border-collapse: collapse;
-        }
-
-        th, td {
-            padding: 12px;
-            border: 1px solid #ddd;
-        }
-
-        a {
-            text-decoration: none;
-            margin: 3px;
-        }
-
-        .done {
-            text-decoration: line-through;
-            color: green;
+        li {
+            margin: 15px 0;
         }
     </style>
 </head>
@@ -136,67 +103,92 @@ $editTask = ($editId >= 0 && isset($tasks[$editId]))
 
 <div class="container">
 
-    <h2>PHP To-Do List</h2>
+    <h2>To-Do Application</h2>
 
-    <form method="post" action="todo.php">
+    <!-- ADD / EDIT FORM -->
+    <form method="post">
+
         <input type="text" name="task"
-            placeholder="Enter your task"
-            value="<?php echo htmlspecialchars($editTask); ?>"
-            required>
+               placeholder="Enter task"
+               value="<?php echo htmlspecialchars($editTask); ?>"
+               required>
 
-        <?php if ($editId >= 0 && isset($tasks[$editId])) { ?>
+        <?php if ($editId != "") { ?>
 
             <input type="hidden" name="id"
-                value="<?php echo $editId; ?>">
+                   value="<?php echo $editId; ?>">
 
-            <button type="submit" name="update">Update</button>
+            <button type="submit" name="update">
+                Update Task
+            </button>
 
         <?php } else { ?>
 
-            <button type="submit" name="add">Add</button>
+            <button type="submit" name="add">
+                Add Task
+            </button>
 
         <?php } ?>
+
     </form>
 
-    <table>
-        <tr>
-            <th>Task</th>
-            <th>Status</th>
-            <th>Actions</th>
-        </tr>
+    <hr>
 
-        <?php foreach ($tasks as $id => $task) { ?>
+    <h3>Task List</h3>
 
-        <tr>
-            <td class="<?php echo $task['done'] ? 'done' : ''; ?>">
-                <?php echo htmlspecialchars($task['name']); ?>
-            </td>
+    <ul>
 
-            <td>
-                <?php echo $task['done'] ? 'Completed' : 'Pending'; ?>
-            </td>
+    <?php
+    $sql = "SELECT * FROM tasks";
+    $result = mysqli_query($conn, $sql);
 
-            <td>
-                <a href="todo.php?done=<?php echo $id; ?>">
-                    <?php echo $task['done'] ? 'Undo' : 'Done'; ?>
-                </a>
+    while ($row = mysqli_fetch_assoc($result)) {
+    ?>
 
-                <a href="todo.php?edit=<?php echo $id; ?>">
-                    Edit
-                </a>
+        <li>
+            <?php echo htmlspecialchars($row['task']); ?>
 
-                <a href="todo.php?delete=<?php echo $id; ?>"
-                   onclick="return confirm('Delete this task?')">
+            <!-- EDIT -->
+            <a href="todo.php?edit=<?php echo $row['id']; ?>">
+                <button class="edit">Edit</button>
+            </a>
+
+            <!-- DELETE -->
+            <form method="post" style="display:inline">
+
+                <input type="hidden" name="id"
+                       value="<?php echo $row['id']; ?>">
+
+                <button type="submit" name="delete"
+                        class="delete"
+                        onclick="return confirm('Delete this task?')">
                     Delete
-                </a>
-            </td>
-        </tr>
+                </button>
 
-        <?php } ?>
+            </form>
+        </li>
 
-    </table>
+    <?php
+    }
+    ?>
+
+    </ul>
 
 </div>
 
 </body>
 </html>
+
+
+
+<!-- http://localhost/phpmyadmin/
+CREATE DATABASE todo_db;
+
+USE todo_db;
+
+CREATE TABLE tasks (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    task VARCHAR(255) NOT NULL
+);
+
+C:\xampp\htdocs\weblab\todo.php -->
